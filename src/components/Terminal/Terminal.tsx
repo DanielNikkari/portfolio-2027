@@ -1,14 +1,16 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Banner } from './Banner';
 import { runCommand } from './commands';
 import { Prompt } from './Prompt';
+import { TerminalContext } from './TerminalContext';
+import { Welcome } from './views';
 import './terminal.css';
 
 interface Entry {
   id: number;
   time: string;
   command: string;
-  output: string[];
+  output: ReactNode;
 }
 
 const clock = () => new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
@@ -31,58 +33,65 @@ export function Terminal() {
     bottomRef.current?.scrollIntoView({ block: 'end' });
   }, [entries]);
 
-  const submit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const command = input.trim();
-    const result = command ? runCommand(command) : { output: [] };
+  const execute = useCallback((raw: string) => {
+    const command = raw.trim();
+    const result = command ? runCommand(command) : { output: null };
     if (result.clear) {
       setEntries([]);
       setShowBanner(false);
-    } else {
-      setEntries((prev) => [
-        ...prev,
-        { id: nextId.current++, time: clock(), command, output: result.output },
-      ]);
+      return;
     }
+    const id = nextId.current++;
+    setEntries((prev) => [...prev, { id, time: clock(), command, output: result.output }]);
+  }, []);
+
+  const api = useMemo(() => ({ run: execute }), [execute]);
+
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    execute(input);
     setInput('');
   };
 
   return (
-    <main className="terminal" onClick={() => inputRef.current?.focus()}>
-      {showBanner && <Banner />}
-      <div role="log" aria-live="polite">
-        {entries.map((entry) => (
-          <div key={entry.id} className="entry">
-            <div className="line">
-              <Prompt time={entry.time} />
-              <span className="typed">{entry.command}</span>
-            </div>
-            {entry.output.map((line, i) => (
-              <div key={i} className="output">
-                {line || ' '}
+    <TerminalContext.Provider value={api}>
+      <main className="terminal" onClick={() => inputRef.current?.focus()}>
+        {showBanner && (
+          <>
+            <Banner />
+            <Welcome />
+          </>
+        )}
+        <div role="log" aria-live="polite">
+          {entries.map((entry) => (
+            <div key={entry.id} className="entry">
+              <div className="line">
+                <Prompt time={entry.time} />
+                <span className="typed">{entry.command}</span>
               </div>
-            ))}
-          </div>
-        ))}
-      </div>
-      <form className="line" onSubmit={submit}>
-        <Prompt time={time} />
-        <span className="typed">{input}</span>
-        <span className="cursor" />
-        <input
-          ref={inputRef}
-          className="hidden-input"
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          aria-label="Terminal input"
-          autoFocus
-          autoCapitalize="off"
-          autoComplete="off"
-          autoCorrect="off"
-          spellCheck={false}
-        />
-      </form>
-      <div ref={bottomRef} />
-    </main>
+              <div className="output">{entry.output}</div>
+            </div>
+          ))}
+        </div>
+        <form className="line" onSubmit={submit}>
+          <Prompt time={time} />
+          <span className="typed">{input}</span>
+          <span className="cursor" />
+          <input
+            ref={inputRef}
+            className="hidden-input"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            aria-label="Terminal input"
+            autoFocus
+            autoCapitalize="off"
+            autoComplete="off"
+            autoCorrect="off"
+            spellCheck={false}
+          />
+        </form>
+        <div ref={bottomRef} />
+      </main>
+    </TerminalContext.Provider>
   );
 }
