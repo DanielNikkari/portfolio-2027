@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { EXPERIENCE } from '../../data/cv';
-import { COMMAND_CATALOG, type CatalogEntry, type CommandName } from './catalog';
+import { findCommand, type CommandName } from './catalog';
 import {
   AboutView,
   ContactView,
@@ -18,7 +18,6 @@ export interface CommandResult {
   clear?: boolean;
 }
 
-const CATALOG: readonly CatalogEntry[] = COMMAND_CATALOG;
 const show = (output: ReactNode): CommandResult => ({ output });
 
 function experience(args: string[]): CommandResult {
@@ -53,20 +52,20 @@ const handlers: Record<CommandName, (args: string[]) => CommandResult> = {
   skills: () => show(<SkillsView />),
   languages: () => show(<LanguagesView />),
   contact: () => show(<ContactView />),
-  '--help': () => show(<HelpView />),
+  help: () => show(<HelpView />),
   clear: () => ({ output: null, clear: true }),
 };
 
 export function runCommand(input: string): CommandResult {
   const [rawName, ...args] = input.trim().split(/\s+/);
   const name = rawName.toLowerCase();
-  const entry = CATALOG.find((c) => c.name === name || c.aliases?.includes(name));
+  const entry = findCommand(name);
 
   if (!entry) {
     return show(
       <>
-        <div>zsh: command not found: {rawName}</div>
-        <div className="out-muted">Type --help for help.</div>
+        <div>command not found: {rawName}</div>
+        <div className="out-muted">Type help for help.</div>
       </>,
     );
   }

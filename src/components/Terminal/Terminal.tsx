@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { Banner } from './Banner';
 import { runCommand } from './commands';
 import { Prompt } from './Prompt';
+import { TypedText } from './TypedText';
 import { TerminalContext } from './TerminalContext';
 import { Welcome } from './views';
 import './terminal.css';
@@ -67,7 +68,9 @@ export function Terminal() {
             <div key={entry.id} className="entry">
               <div className="line">
                 <Prompt time={entry.time} />
-                <span className="typed">{entry.command}</span>
+                <span className="typed">
+                  <TypedText value={entry.command} />
+                </span>
               </div>
               <div className="output">{entry.output}</div>
             </div>
@@ -75,7 +78,9 @@ export function Terminal() {
         </div>
         <form className="line" onSubmit={submit}>
           <Prompt time={time} />
-          <span className="typed">{input}</span>
+          <span className="typed">
+            <TypedText value={input} />
+          </span>
           <span className="cursor" />
           <input
             ref={inputRef}

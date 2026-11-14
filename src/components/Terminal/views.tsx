@@ -6,7 +6,6 @@ import {
   EXPERIENCE,
   LANGUAGES,
   NAME,
-  PROGRAMMING,
   SKILL_GROUPS,
   type Role,
   type SkillBar,
@@ -124,29 +123,39 @@ export function EducationView() {
 }
 
 export function ExperienceTimeline() {
-  const detailed = [...new Set(EXPERIENCE.filter((r) => r.projects).map((r) => r.id))];
+  const { run } = useTerminal();
   return (
     <>
       <Heading>Experience</Heading>
       <div className="timeline">
-        {EXPERIENCE.map((role) => (
-          <div key={`${role.company}-${role.title}`} className="timeline-row">
-            <span className="out-muted">{role.period}</span>
-            <span>
+        {EXPERIENCE.map((role) => {
+          const label = (
+            <>
               <span className="out-strong">{role.title}</span> · {role.company}
-            </span>
-          </div>
-        ))}
+            </>
+          );
+          return (
+            <div key={`${role.company}-${role.title}`} className="timeline-row">
+              <span className="out-muted">{role.period}</span>
+              {role.projects ? (
+                <button
+                  type="button"
+                  className="role-link"
+                  onClick={(e) => {
+                    e.stopPropagation(); // don't pop up the on-screen keyboard
+                    run(`experience ${role.id}`);
+                  }}
+                >
+                  {label}
+                </button>
+              ) : (
+                <span>{label}</span>
+              )}
+            </div>
+          );
+        })}
       </div>
-      <p className="out-muted out-hint">
-        More detail:{' '}
-        {detailed.map((id, i) => (
-          <span key={id}>
-            {i > 0 && ', '}
-            <RunButton command={`experience ${id}`} />
-          </span>
-        ))}
-      </p>
+      <p className="out-muted out-hint">Underlined roles have more detail. Click one to open it.</p>
     </>
   );
 }
@@ -184,12 +193,6 @@ export function SkillsView() {
   return (
     <>
       <Heading>Skills</Heading>
-      <div className="out-strong">Programming languages</div>
-      <div className="out-block">
-        {PROGRAMMING.map((item) => (
-          <BarRow key={item.name} item={item} />
-        ))}
-      </div>
       {SKILL_GROUPS.map((group) => (
         <div key={group.title} className="out-block">
           <div className="out-strong">{group.title}</div>

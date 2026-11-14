@@ -2,8 +2,7 @@
 
 export const NAME = 'Daniel Nikkari';
 
-export const ABOUT =
-  "Agentic AI Developer at Trimble, building Agent Studio, a platform where customers build, evaluate and operate their own AI agents, along with MCP servers and apps around the agent service. My background is in AI automation and backend development with Python, with a Master's in Human-Computer Interaction from Aalto University, so I care about AI products that people actually find usable.";
+export const ABOUT = 'Agentic AI Developer building AI products that people love and find useful.';
 
 export interface Education {
   title: string;
@@ -148,34 +147,17 @@ export interface SkillBar {
   level: number;
 }
 
-export const PROGRAMMING: SkillBar[] = [
-  { name: 'TypeScript', level: 0.95 },
-  { name: 'React', level: 0.95 },
-  { name: 'Python', level: 0.9 },
-  { name: 'C++', level: 0.6 },
-  { name: 'Java', level: 0.5 },
-];
-
 export const SKILL_GROUPS: { title: string; items: string[] }[] = [
-  { title: 'Frontend', items: ['Vite', 'TanStack', 'shadcn/ui', 'TailwindCSS', 'Figma'] },
   {
-    title: 'Tools',
-    items: [
-      'FastAPI',
-      'Express',
-      'Docker',
-      'Git',
-      'PostgreSQL',
-      'MongoDB',
-      'Power BI',
-      'Excel',
-      'LaTeX',
-      'Matlab',
-      'Jira',
-    ],
+    title: 'Frontend',
+    items: ['TypeScript', 'React', 'Vite', 'TanStack', 'shadcn/ui', 'TailwindCSS', 'Figma'],
   },
-  { title: 'Operating systems', items: ['Windows', 'MacOS', 'Ubuntu'] },
-  { title: 'Cloud', items: ['AWS', 'Azure', 'Google Cloud Platform'] },
+  {
+    title: 'Backend',
+    items: ['Python', 'Java', 'FastAPI', 'Express', 'PostgreSQL', 'MongoDB'],
+  },
+  { title: 'Runtime', items: ['Docker', 'Windows', 'MacOS', 'Ubuntu'] },
+  { title: 'Cloud', items: ['AWS', 'Azure', 'Google Cloud Platform', 'Terraform'] },
   {
     title: 'AI',
     items: [
@@ -187,10 +169,11 @@ export const SKILL_GROUPS: { title: string; items: string[] }[] = [
       'Azure AI Foundry',
       'Vertex AI',
       'LangChain',
-      'Agno',
+      'Cursor',
       'Claude Code',
     ],
   },
+  { title: 'Version control', items: ['Git', 'GitHub', 'GitLab', 'Bitbucket'] },
 ];
 
 export const LANGUAGES: (SkillBar & { label: string })[] = [
@@ -203,6 +186,6 @@ export const LANGUAGES: (SkillBar & { label: string })[] = [
 export const CONTACT = {
   city: 'Helsinki, Finland',
   email: 'daniel.nikkari@gmail.com',
-  linkedin: 'https://www.linkedin.com/in/danielnikkari-9a67b9178',
+  linkedin: 'https://www.linkedin.com/in/daniel-nikkari-9a67b9178/',
   github: 'https://github.com/DanielNikkari',
 };

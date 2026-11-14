@@ -99,6 +99,10 @@
   word-break: break-all;
 }
 
+.typed-known {
+  color: #a8e0a0;
+}
+
 .cursor {
   display: inline-block;
   width: 0.65em;
@@ -205,6 +209,18 @@
   display: grid;
   grid-template-columns: max-content 1fr;
   column-gap: 2rem;
+}
+
+.role-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
 }
 
 .timeline-row {
