@@ -8,7 +8,7 @@ export type Side = 't' | 'r' | 'b' | 'l';
 /** Colour family of a node: sections and groups contain other nodes; the rest are blocks. */
 export type GraphKind = 'section' | 'group' | 'block' | 'service' | 'external';
 
-export type ViewId = 'overview' | 'studio' | 'assist';
+export type ViewId = 'overview' | 'studio';
 
 export interface GraphNode {
   id: string;
@@ -128,7 +128,6 @@ const OVERVIEW_NODES: GraphNode[] = [
     parent: 'experiences',
     x: 16,
     y: 112,
-    opens: 'assist',
   },
   { id: 'embedded', label: 'Embedded UI', kind: 'block', parent: 'experiences', x: 16, y: 176 },
 
@@ -158,50 +157,7 @@ const OVERVIEW_EDGES: GraphEdge[] = [
   { from: 'sdk', to: 'services', fromSide: 'r', toSide: 'l', label: 'calls' },
 ];
 
-const ASSIST_NODES: GraphNode[] = [
-  {
-    id: 'assistapp',
-    label: 'Trimble Assist (standalone app)',
-    kind: 'section',
-    x: 0,
-    y: 0,
-    w: 624,
-    h: 320,
-  },
-  {
-    id: 'shell',
-    label: 'Shell environment',
-    kind: 'block',
-    parent: 'assistapp',
-    x: 16,
-    y: 120,
-    w: 224,
-  },
-  {
-    id: 'chatgroup',
-    label: 'Chat integration',
-    kind: 'group',
-    parent: 'assistapp',
-    x: 352,
-    y: 48,
-    w: 256,
-    h: 256,
-  },
-  ...blocks('chatgroup', [
-    ['wrapper', 'React wrapper'],
-    ['iframesdk', 'iframe SDK'],
-    ['chat', 'chat UI library'],
-  ]),
-];
-
-const ASSIST_EDGES: GraphEdge[] = [
-  { from: 'shell', to: 'chatgroup', fromSide: 'r', toSide: 'l', label: 'hosts the chat' },
-  { from: 'wrapper', to: 'iframesdk', fromSide: 'b', toSide: 't', label: 'wraps' },
-  { from: 'iframesdk', to: 'chat', fromSide: 'b', toSide: 't', label: 'serves' },
-];
-
 export const GRAPHS: Record<ViewId, Graph> = {
   overview: { nodes: OVERVIEW_NODES, edges: OVERVIEW_EDGES },
   studio: { nodes: STUDIO_NODES, edges: STUDIO_EDGES },
-  assist: { nodes: ASSIST_NODES, edges: ASSIST_EDGES },
 };

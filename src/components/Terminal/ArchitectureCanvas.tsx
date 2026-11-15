@@ -48,7 +48,6 @@ function ArchNode({ data }: NodeProps<FlowNode>) {
 const TITLES: Record<ViewId, string> = {
   overview: 'Trimble architecture',
   studio: 'Trimble Agent Studio',
-  assist: 'Trimble Assist',
 };
 
 const nodeTypes = { arch: ArchNode };
