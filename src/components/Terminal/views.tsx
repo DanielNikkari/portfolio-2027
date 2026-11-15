@@ -251,7 +251,7 @@ export function ArchitectureView() {
   const [canvasOpen, setCanvasOpen] = useState(true);
   return (
     <>
-      <Heading>Trimble architecture</Heading>
+      <Heading>Agentic architecture</Heading>
       <p className="out-muted">Opens the interactive diagram. Press Esc to close it.</p>
       <p>
         <button

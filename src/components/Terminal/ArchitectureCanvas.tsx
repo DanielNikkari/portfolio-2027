@@ -46,7 +46,7 @@ function ArchNode({ data }: NodeProps<FlowNode>) {
 }
 
 const TITLES: Record<ViewId, string> = {
-  overview: 'Trimble architecture',
+  overview: 'Agentic architecture',
   studio: 'Trimble Agent Studio',
 };
 
@@ -103,7 +103,7 @@ export default function ArchitectureCanvas({ onClose }: { onClose: () => void })
     <div
       className="arch-overlay"
       role="dialog"
-      aria-label="Agent Studio architecture"
+      aria-label="Agentic architecture"
       onClick={(e) => e.stopPropagation()}
     >
       <header className="arch-header">
