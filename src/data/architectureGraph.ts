@@ -90,40 +90,22 @@ const STUDIO_NODES: GraphNode[] = [
     'service',
   ),
 
-  { id: 'evaluate', label: 'Evaluate', kind: 'section', x: 644, y: 0, w: 256, h: 300 },
+  { id: 'evaluate', label: 'Evaluate', kind: 'section', x: 644, y: 0, w: 256, h: 248 },
   ...blocks('evaluate', [['testsets', 'test sets']]),
-  {
-    id: 'evalservice',
-    label: 'evaluation service',
-    kind: 'service',
-    parent: 'evaluate',
-    x: 16,
-    y: 136,
-  },
-  { id: 'evaljobs', label: 'evaluation jobs', kind: 'block', parent: 'evaluate', x: 16, y: 224 },
+  { id: 'evaljobs', label: 'evaluation jobs', kind: 'block', parent: 'evaluate', x: 16, y: 136 },
 
-  { id: 'operate', label: 'Operate', kind: 'section', x: 964, y: 0, w: 256, h: 300 },
+  { id: 'operate', label: 'Operate', kind: 'section', x: 964, y: 0, w: 256, h: 248 },
   ...blocks('operate', [
     ['overview', 'agent overview'],
     ['feedback', 'feedback'],
     ['errors', 'errors'],
   ]),
-  { id: 'agentservice', label: 'agent service', kind: 'external', x: 980, y: 400 },
 ];
 
 const STUDIO_EDGES: GraphEdge[] = [
   { from: 'build', to: 'evaluate', fromSide: 'r', toSide: 'l' },
   { from: 'evaluate', to: 'operate', fromSide: 'r', toSide: 'l' },
-  { from: 'testsets', to: 'evalservice', fromSide: 'b', toSide: 't' },
-  { from: 'evalservice', to: 'evaljobs', fromSide: 'b', toSide: 't', label: 'creates' },
-  {
-    from: 'agentservice',
-    to: 'operate',
-    fromSide: 't',
-    toSide: 'b',
-    label: 'data',
-    dashed: true,
-  },
+  { from: 'testsets', to: 'evaljobs', fromSide: 'b', toSide: 't' },
 ];
 
 // Overview stays generic on purpose: no auth, internal service names or numbers.
@@ -139,7 +121,7 @@ const OVERVIEW_NODES: GraphNode[] = [
     y: 48,
     opens: 'studio',
   },
-  { id: 'assist', label: 'Trimble Assist', kind: 'block', parent: 'experiences', x: 16, y: 112 },
+  { id: 'assist', label: 'Trimble Assist', kind: 'block', parent: 'experiences', x: 16, y: 136 },
 
   { id: 'kit', label: 'Integration kit', kind: 'section', x: 352, y: 0, w: 256, h: 248 },
   ...blocks('kit', [
