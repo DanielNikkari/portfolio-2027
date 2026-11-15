@@ -30,20 +30,57 @@ const safari: Pixel = (dx, dy) => {
   return '#1b7cf0';
 };
 
+const hex = (c: string, i: number) => parseInt(c.slice(1 + i * 2, 3 + i * 2), 16);
+
+const mix = (c1: string, c2: string, t: number) => {
+  const out = [0, 1, 2].map((i) => Math.round(hex(c1, i) + (hex(c2, i) - hex(c1, i)) * t));
+  return `#${out.map((v) => v.toString(16).padStart(2, '0')).join('')}`;
+};
+
+/** Body colour from orange at the top to magenta at the bottom. */
+const FIREFOX_BODY: [number, string][] = [
+  [-8, '#fbae3c'],
+  [-3, '#f7923a'],
+  [1, '#f4703f'],
+  [4, '#e94a58'],
+  [8, '#cc2f72'],
+];
+
+const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+
 const firefox: Pixel = (dx, dy) => {
   const r = dist(dx, dy);
   if (r > R) return null;
-  if (dist(dx - 1.5, dy - 1.5) <= 5) return '#5b2bc9';
-  return dy < -3 ? '#ffc933' : dy < 2 ? '#ff8a3d' : '#ff4f6b';
+  const toBall = dist(dx, dy - 0.2);
+  // Fox head: snout tapering in from the left, with a chin under it
+  const snout = dx > -6 && dx < -0.5 && dy > -2 + (dx < -4.5 ? 0.7 : 0) && dy < -0.7;
+  const chin = dx > -4.6 && dx < -2.4 && dy >= -0.7 && dy < 0.6;
+  if (snout || chin) return '#fbb842';
+  if (toBall > 3.7 && toBall <= 4.7 && dx > 2 && dy > -1 && dy < 3.5) return '#f6c84a'; // tail
+  if (toBall <= 3.7) return dy < -1.5 ? '#9a4fe0' : '#7f46dc';
+  // Ears: lighter orange tips above the snout
+  if (dy < -3.5 && dy > -6.2 && dx > -2.8 && dx < -2.8 + (6.2 + dy) * 0.9) return '#fcb94a';
+  const i = FIREFOX_BODY.findIndex(([stop]) => stop > dy);
+  const [y0, c0] = FIREFOX_BODY[Math.max(0, i - 1)];
+  const [y1, c1] = FIREFOX_BODY[i < 0 ? FIREFOX_BODY.length - 1 : i];
+  const body = i <= 0 ? c0 : mix(c0, c1, clamp01((dy - y0) / (y1 - y0)));
+  // Yellow flame sweeping down the right side, fading out towards the bottom
+  const flame = dx > 0.5 && dy < -1 ? 1 : clamp01((dx - 1 - Math.max(0, dy) * 0.9) / 4);
+  return mix(body, '#f8d24c', flame);
 };
 
 const edge: Pixel = (dx, dy) => {
   const r = dist(dx, dy);
   if (r > R) return null;
-  if (dist(dx - 2.5, dy - 1.5) <= 2.7) return null;
-  if (dy > 3) return '#1b6fd1';
-  if (r > R - 1.6 && dx < 0) return '#32c28d';
-  return '#38b6f0';
+  const toHole = dist(dx, dy - 0.3);
+  if (toHole <= 2.2) return null; // the "eye" of the e
+  if (dx > 0.5 && dy > 1.8 && dy < 3.5) return null; // opening towards the lower right
+  if ((toHole <= 4 && dy > -1 && dx < 0.5) || (dx >= 0.5 && dy >= 3.5 && dy <= 4.8))
+    return '#1f4e8c';
+  if (((dx < 0.8 || dy > 2) && ((dx + 2.5) / 5.4) ** 2 + ((dy - 1) / 4.6) ** 2 <= 1) || dy > 4.8)
+    return '#3a78d4';
+  const t = dx * 0.8 - dy * 0.3;
+  return t > 3.4 ? '#86d96c' : t > 0.8 ? '#5dbdb0' : '#5fb4e9';
 };
 
 const opera: Pixel = (dx, dy) => {

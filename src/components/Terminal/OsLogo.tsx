@@ -7,7 +7,7 @@ export function OsLogo({ os }: { os: string }) {
     return (
       <svg {...common}>
         <path
-          d="M2 3.5 10.5 2.3v8.2H2zM11.7 2.1 22 .7v9.8H11.7zM2 11.5h8.5v8.2L2 18.5zM11.7 11.5H22v11.8l-10.3-1.4z"
+          d="M2 2h9.5v9.5H2zM12.5 2H22v9.5h-9.5zM2 12.5h9.5V22H2zM12.5 12.5H22V22h-9.5z"
           fill="currentColor"
         />
       </svg>
