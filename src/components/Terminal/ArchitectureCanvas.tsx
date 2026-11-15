@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import {
   Background,
@@ -13,18 +13,16 @@ import {
   type NodeProps,
 } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
-import { ARCH_NODES } from '../../data/architecture';
 import {
-  GRAPHS,
-  TOP_EDGES,
-  topPosition,
+  GRAPH_EDGES,
+  GRAPH_NODES,
   type GraphEdge,
   type GraphKind,
   type Side,
 } from '../../data/architectureGraph';
 import './architecture-canvas.css';
 
-type FlowData = { label: string; kind: GraphKind | 'top'; tags?: string[] };
+type FlowData = { label: string; kind: GraphKind };
 type FlowNode = Node<FlowData, 'arch'>;
 
 const POSITION: Record<Side, Position> = {
@@ -39,7 +37,6 @@ function ArchNode({ data }: NodeProps<FlowNode>) {
   return (
     <div className={`arch-node arch-node-${data.kind}`}>
       <div className="arch-node-label">{data.label}</div>
-      {data.tags && <div className="arch-node-tags">{data.tags.join(' · ')}</div>}
       {(Object.keys(POSITION) as Side[]).flatMap((side) => [
         <Handle key={`${side}-in`} id={`${side}-in`} type="target" position={POSITION[side]} />,
         <Handle key={`${side}-out`} id={`${side}-out`} type="source" position={POSITION[side]} />,
@@ -47,9 +44,6 @@ function ArchNode({ data }: NodeProps<FlowNode>) {
     </div>
   );
 }
-
-/** Horizontal squeeze so drill-down graphs fit a screen at a readable zoom. */
-const X_SCALE = 0.72;
 
 const nodeTypes = { arch: ArchNode };
 
@@ -65,17 +59,21 @@ const toEdge = (e: GraphEdge, i: number): Edge => ({
   markerEnd: { type: MarkerType.ArrowClosed, color: '#8b93a7' },
 });
 
+const nodes = GRAPH_NODES.map<FlowNode>((n) => ({
+  id: n.id,
+  type: 'arch',
+  position: { x: n.x, y: n.y },
+  parentId: n.parent,
+  data: { label: n.label, kind: n.kind },
+  ...(n.w && n.h
+    ? { style: { width: n.w, height: n.h }, zIndex: n.kind === 'section' ? 0 : 1 }
+    : {}),
+}));
+const edges = GRAPH_EDGES.map(toEdge);
+
 export default function ArchitectureCanvas({ onClose }: { onClose: () => void }) {
-  const [boxId, setBoxId] = useState<string | null>(null);
-
-  const box = ARCH_NODES.find((n) => n.id === boxId);
-
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return;
-      if (boxId) setBoxId(null);
-      else onClose();
-    };
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
     window.addEventListener('keydown', onKey);
     const { overflow } = document.body.style;
     document.body.style.overflow = 'hidden';
@@ -84,35 +82,7 @@ export default function ArchitectureCanvas({ onClose }: { onClose: () => void })
       window.removeEventListener('keydown', onKey);
       document.body.style.overflow = overflow;
     };
-  }, [boxId, onClose]);
-
-  const { nodes, edges } = useMemo(() => {
-    if (!box) {
-      return {
-        nodes: ARCH_NODES.map<FlowNode>((n, i) => ({
-          id: n.id,
-          type: 'arch',
-          position: topPosition(i),
-          data: { label: n.title, kind: 'top', tags: n.tags.slice(0, 3) },
-        })),
-        edges: TOP_EDGES.map(toEdge),
-      };
-    }
-    const graph = GRAPHS[box.id];
-    return {
-      nodes: graph.nodes.map<FlowNode>((n) => ({
-        id: n.id,
-        type: 'arch',
-        position: { x: n.x * X_SCALE, y: n.y },
-        data: { label: n.label, kind: n.kind },
-      })),
-      edges: graph.edges.map(toEdge),
-    };
-  }, [box]);
-
-  const open = (id: string | null) => {
-    setBoxId(id);
-  };
+  }, [onClose]);
 
   return createPortal(
     // React events bubble through portals; keep clicks away from the terminal behind.
@@ -124,31 +94,25 @@ export default function ArchitectureCanvas({ onClose }: { onClose: () => void })
       onClick={(e) => e.stopPropagation()}
     >
       <header className="arch-header">
-        <button type="button" className="cmd" onClick={() => (box ? open(null) : onClose())}>
-          {box ? '← overview' : '✕ close'}
+        <button type="button" className="cmd" onClick={onClose}>
+          ✕ close
         </button>
-        <span className="out-strong">{box ? box.title : 'Agent Studio architecture'}</span>
-        {box && (
-          <button type="button" className="cmd arch-close" onClick={onClose}>
-            ✕
-          </button>
-        )}
+        <span className="out-strong">Agent Studio architecture</span>
       </header>
       <div className="arch-body">
         <ReactFlow
-          key={box?.id ?? 'top'}
           nodes={nodes}
           edges={edges}
           nodeTypes={nodeTypes}
           colorMode="dark"
           fitView
-          fitViewOptions={{ padding: 0.08, duration: 400 }}
+          fitViewOptions={{ padding: 0.08 }}
           minZoom={0.2}
           maxZoom={1.5}
           nodesDraggable={false}
           nodesConnectable={false}
+          elementsSelectable={false}
           proOptions={{ hideAttribution: true }}
-          onNodeClick={(_, node) => !box && open(node.id)}
         >
           <Background variant={BackgroundVariant.Lines} color="#3a3f4b" gap={32} lineWidth={1} />
           <Controls showInteractive={false} />

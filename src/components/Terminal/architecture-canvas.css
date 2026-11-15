@@ -36,48 +36,50 @@
 }
 
 .arch-node {
-  width: 160px;
+  width: 224px;
   padding: 0.5rem 0.6rem;
   border: 1px solid #3a3f4b;
   border-radius: 6px;
   background: #2f3441;
   font-size: 0.85rem;
-  cursor: pointer;
-}
-
-.arch-node:hover {
-  border-color: #b4bcf5;
+  cursor: default;
 }
 
 .arch-node-label {
   font-weight: 700;
 }
 
-.arch-node-tags {
-  margin-top: 0.25rem;
-  color: #8b93a7;
-  font-size: 0.75rem;
-}
-
-.arch-node-top .arch-node-label {
-  color: #f7e4b5;
+.arch-node-block {
+  border-color: #b4bcf5;
 }
 .arch-node-service {
   border-color: #a8e0a0;
 }
-.arch-node-capability {
-  border-color: #b4bcf5;
-}
-.arch-node-step {
-  border-color: #f4b995;
-}
-.arch-node-part {
-  border-color: #f7e4b5;
-}
 .arch-node-external {
   border-style: dashed;
   color: #8b93a7;
+}
+
+/* Sections and groups hold other nodes */
+.arch-node-section,
+.arch-node-group {
+  width: 100%;
+  height: 100%;
+  background: rgba(47, 52, 65, 0.55);
   cursor: default;
+}
+.arch-node-section {
+  border-color: #f4b995;
+}
+.arch-node-section .arch-node-label {
+  color: #f4b995;
+}
+.arch-node-group {
+  border-style: dashed;
+  background: transparent;
+}
+.arch-node-group .arch-node-label {
+  color: #f7e4b5;
 }
 
 .arch-node .react-flow__handle {
@@ -87,4 +89,14 @@
 
 .arch-loading {
   color: #8b93a7;
+}
+
+/* Blocks share one height so rows keep an even rhythm */
+.arch-node-block,
+.arch-node-service,
+.arch-node-external {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  white-space: nowrap;
 }
