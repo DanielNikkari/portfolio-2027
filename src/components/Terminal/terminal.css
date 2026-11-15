@@ -1,6 +1,7 @@
 .terminal {
   min-height: 100%;
-  padding: 16px 20px;
+  padding: max(16px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
   overflow-x: hidden;
   cursor: text;
 }
@@ -118,6 +119,8 @@
   opacity: 0;
   border: 0;
   padding: 0;
+  /* 16px+ stops iOS Safari from zooming the page when the input is focused */
+  font-size: 16px;
   cursor: text;
 }
 
@@ -327,7 +330,28 @@
 }
 
 @media (max-width: 480px) {
-  .prompt {
+  .terminal {
+    padding-left: max(14px, env(safe-area-inset-left));
+    padding-right: max(14px, env(safe-area-inset-right));
+  }
+  /* Prompt gets its own row so typed commands have the full width */
+  .line > .prompt {
+    flex: 0 0 100%;
+    margin: 0 0 0.25rem;
     font-size: 0.8em;
+  }
+  .segment:nth-child(4) {
+    display: none;
+  }
+}
+
+/* Bigger tap targets for touch screens */
+@media (pointer: coarse) {
+  .cmd,
+  .role-link {
+    padding: 0.2rem 0;
+  }
+  .cmd-list li {
+    margin-bottom: 0.15rem;
   }
 }
