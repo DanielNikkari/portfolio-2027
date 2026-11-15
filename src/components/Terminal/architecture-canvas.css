@@ -88,10 +88,6 @@
   pointer-events: none;
 }
 
-.arch-loading {
-  color: #8b93a7;
-}
-
 /* Blocks share one height so rows keep an even rhythm */
 .arch-node-block,
 .arch-node-service,

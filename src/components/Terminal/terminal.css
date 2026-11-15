@@ -356,3 +356,12 @@
     margin-bottom: 0.15rem;
   }
 }
+
+.spinner {
+  margin: 0.5rem 0 0;
+  color: #8b93a7;
+}
+
+.spinner-frame {
+  color: #a8e0a0;
+}

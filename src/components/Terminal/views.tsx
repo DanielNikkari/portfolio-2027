@@ -11,9 +11,15 @@ import {
   type SkillBar,
 } from '../../data/cv';
 import { COMMAND_CATALOG, type CatalogEntry } from './catalog';
+import { Spinner } from './Spinner';
 import { useTerminal } from './TerminalContext';
 
-const ArchitectureCanvas = lazy(() => import('./ArchitectureCanvas'));
+// Hold the first open for a moment so the loader is visible rather than a flash.
+const ArchitectureCanvas = lazy(() =>
+  Promise.all([import('./ArchitectureCanvas'), new Promise((r) => setTimeout(r, 600))]).then(
+    ([module]) => module,
+  ),
+);
 
 const CATALOG: readonly CatalogEntry[] = COMMAND_CATALOG;
 
@@ -246,7 +252,7 @@ export function ArchitectureView() {
   return (
     <>
       <Heading>Trimble architecture</Heading>
-      <p className="out-muted">Opened the interactive diagram. Press Esc to close it.</p>
+      <p className="out-muted">Opens the interactive diagram. Press Esc to close it.</p>
       <p>
         <button
           type="button"
@@ -260,7 +266,7 @@ export function ArchitectureView() {
         </button>
       </p>
       {canvasOpen && (
-        <Suspense fallback={<div className="arch-loading">Loading diagram…</div>}>
+        <Suspense fallback={<Spinner label="Loading diagram…" />}>
           <ArchitectureCanvas onClose={() => setCanvasOpen(false)} />
         </Suspense>
       )}
