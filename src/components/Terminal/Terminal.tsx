@@ -43,17 +43,19 @@ export function Terminal() {
   useEffect(() => {
     const vv = window.visualViewport;
     if (!vv) return;
+    let last = 0;
     const update = () => {
       const keyboard = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
       document.documentElement.style.setProperty('--keyboard', `${keyboard}px`);
-      if (keyboard > 0) bottomRef.current?.scrollIntoView({ block: 'end' });
+      // Only snap to the prompt when the keyboard height actually changes, never on
+      // plain scrolling, otherwise the user can't scroll up through the output.
+      if (keyboard > 0 && Math.abs(keyboard - last) > 1) {
+        bottomRef.current?.scrollIntoView({ block: 'end' });
+      }
+      last = keyboard;
     };
     vv.addEventListener('resize', update);
-    vv.addEventListener('scroll', update);
-    return () => {
-      vv.removeEventListener('resize', update);
-      vv.removeEventListener('scroll', update);
-    };
+    return () => vv.removeEventListener('resize', update);
   }, []);
 
   const execute = useCallback((raw: string) => {
