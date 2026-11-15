@@ -22,6 +22,10 @@ export function Terminal() {
   const [input, setInput] = useState('');
   const [time, setTime] = useState(clock);
   const nextId = useRef(0);
+  const history = useRef<string[]>([]);
+  // Position in `history` while browsing; equals history.length when not browsing.
+  const cursor = useRef(0);
+  const draft = useRef('');
   const inputRef = useRef<HTMLInputElement>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
 
@@ -36,6 +40,11 @@ export function Terminal() {
 
   const execute = useCallback((raw: string) => {
     const command = raw.trim();
+    if (command && history.current[history.current.length - 1] !== command) {
+      history.current.push(command);
+    }
+    cursor.current = history.current.length;
+    draft.current = '';
     const result = command ? runCommand(command) : { output: null };
     if (result.clear) {
       setEntries([]);
@@ -52,6 +61,22 @@ export function Terminal() {
     e.preventDefault();
     execute(input);
     setInput('');
+  };
+
+  const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+    e.preventDefault();
+    const list = history.current;
+    if (e.key === 'ArrowUp') {
+      if (cursor.current === 0) return;
+      if (cursor.current === list.length) draft.current = input;
+      cursor.current -= 1;
+      setInput(list[cursor.current]);
+    } else {
+      if (cursor.current >= list.length) return;
+      cursor.current += 1;
+      setInput(cursor.current === list.length ? draft.current : list[cursor.current]);
+    }
   };
 
   return (
@@ -87,6 +112,7 @@ export function Terminal() {
             className="hidden-input"
             value={input}
             onChange={(e) => setInput(e.target.value)}
+            onKeyDown={onKeyDown}
             aria-label="Terminal input"
             autoFocus
             autoCapitalize="off"

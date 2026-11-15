@@ -77,6 +77,15 @@ export const EXPERIENCE: Role[] = [
         name: 'MCP servers and MCP apps',
         description: 'Built MCP servers and MCP apps that integrate with the agent service.',
       },
+      {
+        label: 'Product',
+        name: 'Internal agent SDK for integrators',
+        description:
+          'Worked with the internal SDK that lets teams across Trimble integrate their products and services with the agent platform.',
+        points: [
+          'Built integrations on top of the SDK, giving first-hand feedback on its developer experience.',
+        ],
+      },
     ],
   },
   {
