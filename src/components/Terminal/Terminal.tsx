@@ -38,6 +38,24 @@ export function Terminal() {
     bottomRef.current?.scrollIntoView({ block: 'end' });
   }, [entries]);
 
+  // Keep the prompt visible above the on-screen keyboard. iOS overlays the keyboard
+  // without resizing the layout, so reserve its height as padding and scroll to the end.
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!vv) return;
+    const update = () => {
+      const keyboard = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+      document.documentElement.style.setProperty('--keyboard', `${keyboard}px`);
+      if (keyboard > 0) bottomRef.current?.scrollIntoView({ block: 'end' });
+    };
+    vv.addEventListener('resize', update);
+    vv.addEventListener('scroll', update);
+    return () => {
+      vv.removeEventListener('resize', update);
+      vv.removeEventListener('scroll', update);
+    };
+  }, []);
+
   const execute = useCallback((raw: string) => {
     const command = raw.trim();
     if (command && history.current[history.current.length - 1] !== command) {
@@ -113,6 +131,9 @@ export function Terminal() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={onKeyDown}
+            onFocus={() =>
+              setTimeout(() => bottomRef.current?.scrollIntoView({ block: 'end' }), 300)
+            }
             aria-label="Terminal input"
             autoFocus
             autoCapitalize="off"
