@@ -35,13 +35,6 @@
   font-family: var(--font-mono);
 }
 
-.arch-panel {
-  width: 280px;
-  padding: 1rem;
-  overflow-y: auto;
-  border-left: 1px solid #3a3f4b;
-}
-
 .arch-node {
   width: 160px;
   padding: 0.5rem 0.6rem;
@@ -94,18 +87,4 @@
 
 .arch-loading {
   color: #8b93a7;
-}
-
-/* Side panel becomes a bottom sheet on phones */
-@media (max-width: 640px) {
-  .arch-body {
-    flex-direction: column;
-  }
-  .arch-panel {
-    width: auto;
-    max-height: 38%;
-    border-left: 0;
-    border-top: 1px solid #3a3f4b;
-    padding-bottom: max(1rem, env(safe-area-inset-bottom));
-  }
 }

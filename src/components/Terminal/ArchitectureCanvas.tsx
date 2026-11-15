@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
   Background,
+  BackgroundVariant,
   Controls,
   Handle,
   MarkerType,
@@ -66,10 +67,8 @@ const toEdge = (e: GraphEdge, i: number): Edge => ({
 
 export default function ArchitectureCanvas({ onClose }: { onClose: () => void }) {
   const [boxId, setBoxId] = useState<string | null>(null);
-  const [selected, setSelected] = useState<string | null>(null);
 
   const box = ARCH_NODES.find((n) => n.id === boxId);
-  const selectedLabel = box && GRAPHS[box.id].nodes.find((n) => n.id === selected)?.label;
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -113,7 +112,6 @@ export default function ArchitectureCanvas({ onClose }: { onClose: () => void })
 
   const open = (id: string | null) => {
     setBoxId(id);
-    setSelected(null);
   };
 
   return createPortal(
@@ -150,26 +148,11 @@ export default function ArchitectureCanvas({ onClose }: { onClose: () => void })
           nodesDraggable={false}
           nodesConnectable={false}
           proOptions={{ hideAttribution: true }}
-          onNodeClick={(_, node) => (box ? setSelected(node.id) : open(node.id))}
-          onPaneClick={() => setSelected(null)}
+          onNodeClick={(_, node) => !box && open(node.id)}
         >
-          <Background color="#3a3f4b" gap={24} />
+          <Background variant={BackgroundVariant.Lines} color="#3a3f4b" gap={32} lineWidth={1} />
           <Controls showInteractive={false} />
         </ReactFlow>
-        <aside className="arch-panel">
-          {box ? (
-            <>
-              <h3 className="out-heading">{selectedLabel ?? box.title}</h3>
-              {selectedLabel && <p className="out-muted">Part of {box.title}</p>}
-              <p>{box.description}</p>
-              {/* TODO(drill-down): "under the hood" text for the selected part goes here. */}
-            </>
-          ) : (
-            <p className="out-muted">
-              Click a box to zoom in. Drag to pan, pinch or scroll to zoom, Esc to close.
-            </p>
-          )}
-        </aside>
       </div>
     </div>,
     document.body,
