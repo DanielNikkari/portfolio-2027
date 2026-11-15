@@ -111,7 +111,7 @@ const STUDIO_EDGES: GraphEdge[] = [
 // Overview stays generic on purpose: no auth, internal service names or numbers.
 // TODO: confirm with the employer before publishing any more detail.
 const OVERVIEW_NODES: GraphNode[] = [
-  { id: 'experiences', label: 'Experiences', kind: 'section', x: 0, y: 0, w: 256, h: 296 },
+  { id: 'experiences', label: 'Experiences', kind: 'section', x: 0, y: 0, w: 256, h: 264 },
   {
     id: 'studio',
     label: 'Trimble Agent Studio',
@@ -130,7 +130,7 @@ const OVERVIEW_NODES: GraphNode[] = [
     y: 112,
     opens: 'assist',
   },
-  { id: 'embedded', label: 'Embedded UI', kind: 'block', parent: 'experiences', x: 16, y: 200 },
+  { id: 'embedded', label: 'Embedded UI', kind: 'block', parent: 'experiences', x: 16, y: 176 },
 
   { id: 'kit', label: 'Integration kit', kind: 'section', x: 352, y: 0, w: 256, h: 184 },
   ...blocks('kit', [
@@ -154,9 +154,8 @@ const OVERVIEW_NODES: GraphNode[] = [
 ];
 
 const OVERVIEW_EDGES: GraphEdge[] = [
-  { from: 'assist', to: 'sdk', fromSide: 'r', toSide: 'l', label: 'wraps' },
-  { from: 'embedded', to: 'sdk', fromSide: 'r', toSide: 'l', label: 'wraps' },
-  { from: 'kit', to: 'services', fromSide: 'r', toSide: 'l', label: 'calls' },
+  { from: 'experiences', to: 'sdk', fromSide: 'r', toSide: 'l', label: 'all use' },
+  { from: 'sdk', to: 'services', fromSide: 'r', toSide: 'l', label: 'calls' },
 ];
 
 const ASSIST_NODES: GraphNode[] = [
