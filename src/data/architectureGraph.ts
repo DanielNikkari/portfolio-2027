@@ -8,7 +8,7 @@ export type Side = 't' | 'r' | 'b' | 'l';
 /** Colour family of a node: sections and groups contain other nodes; the rest are blocks. */
 export type GraphKind = 'section' | 'group' | 'block' | 'service' | 'external';
 
-export type ViewId = 'overview' | 'studio';
+export type ViewId = 'overview' | 'studio' | 'assist';
 
 export interface GraphNode {
   id: string;
@@ -111,7 +111,7 @@ const STUDIO_EDGES: GraphEdge[] = [
 // Overview stays generic on purpose: no auth, internal service names or numbers.
 // TODO: confirm with the employer before publishing any more detail.
 const OVERVIEW_NODES: GraphNode[] = [
-  { id: 'experiences', label: 'Experiences', kind: 'section', x: 0, y: 0, w: 256, h: 200 },
+  { id: 'experiences', label: 'Experiences', kind: 'section', x: 0, y: 0, w: 256, h: 296 },
   {
     id: 'studio',
     label: 'Trimble Agent Studio',
@@ -121,11 +121,19 @@ const OVERVIEW_NODES: GraphNode[] = [
     y: 48,
     opens: 'studio',
   },
-  { id: 'assist', label: 'Trimble Assist', kind: 'block', parent: 'experiences', x: 16, y: 136 },
+  {
+    id: 'assist',
+    label: 'Trimble Assist',
+    kind: 'block',
+    parent: 'experiences',
+    x: 16,
+    y: 112,
+    opens: 'assist',
+  },
+  { id: 'embedded', label: 'Embedded UI', kind: 'block', parent: 'experiences', x: 16, y: 200 },
 
-  { id: 'kit', label: 'Integration kit', kind: 'section', x: 352, y: 0, w: 256, h: 248 },
+  { id: 'kit', label: 'Integration kit', kind: 'section', x: 352, y: 0, w: 256, h: 184 },
   ...blocks('kit', [
-    ['embedded', 'Embedded UI'],
     ['sdk', 'SDK'],
     ['chatui', 'UI component library'],
   ]),
@@ -146,11 +154,46 @@ const OVERVIEW_NODES: GraphNode[] = [
 ];
 
 const OVERVIEW_EDGES: GraphEdge[] = [
-  { from: 'assist', to: 'embedded', fromSide: 'r', toSide: 'l', label: 'embedded with' },
+  { from: 'assist', to: 'embedded', fromSide: 'b', toSide: 't', label: 'serves' },
   { from: 'kit', to: 'services', fromSide: 'r', toSide: 'l', label: 'calls' },
+];
+
+const ASSIST_NODES: GraphNode[] = [
+  {
+    id: 'assistapp',
+    label: 'Trimble Assist (standalone app)',
+    kind: 'section',
+    x: 0,
+    y: 0,
+    w: 288,
+    h: 320,
+  },
+  {
+    id: 'shell',
+    label: 'Shell environment',
+    kind: 'group',
+    parent: 'assistapp',
+    x: 16,
+    y: 48,
+    w: 256,
+    h: 256,
+  },
+  ...blocks('shell', [
+    ['wrapper', 'React wrapper'],
+    ['iframesdk', 'iframe SDK'],
+    ['chat', 'agent chat'],
+  ]),
+  { id: 'embeddedui', label: 'Embedded UI', kind: 'block', x: 352, y: 140, w: 224 },
+];
+
+const ASSIST_EDGES: GraphEdge[] = [
+  { from: 'wrapper', to: 'iframesdk', fromSide: 'b', toSide: 't', label: 'wraps' },
+  { from: 'iframesdk', to: 'chat', fromSide: 'b', toSide: 't', label: 'integrates' },
+  { from: 'assistapp', to: 'embeddedui', fromSide: 'r', toSide: 'l', label: 'serves' },
 ];
 
 export const GRAPHS: Record<ViewId, Graph> = {
   overview: { nodes: OVERVIEW_NODES, edges: OVERVIEW_EDGES },
   studio: { nodes: STUDIO_NODES, edges: STUDIO_EDGES },
+  assist: { nodes: ASSIST_NODES, edges: ASSIST_EDGES },
 };

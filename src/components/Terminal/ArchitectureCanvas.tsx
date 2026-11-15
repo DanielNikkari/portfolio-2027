@@ -45,6 +45,12 @@ function ArchNode({ data }: NodeProps<FlowNode>) {
   );
 }
 
+const TITLES: Record<ViewId, string> = {
+  overview: 'Trimble architecture',
+  studio: 'Trimble Agent Studio',
+  assist: 'Trimble Assist',
+};
+
 const nodeTypes = { arch: ArchNode };
 
 const toEdge = (e: GraphEdge, i: number): Edge => ({
@@ -109,9 +115,7 @@ export default function ArchitectureCanvas({ onClose }: { onClose: () => void })
         >
           {view === 'overview' ? '✕ close' : '← overview'}
         </button>
-        <span className="out-strong">
-          {view === 'overview' ? 'Trimble architecture' : 'Trimble Agent Studio'}
-        </span>
+        <span className="out-strong">{TITLES[view]}</span>
         {view !== 'overview' && (
           <button type="button" className="cmd arch-close" onClick={onClose}>
             ✕
