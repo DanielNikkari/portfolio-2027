@@ -154,7 +154,8 @@ const OVERVIEW_NODES: GraphNode[] = [
 ];
 
 const OVERVIEW_EDGES: GraphEdge[] = [
-  { from: 'assist', to: 'embedded', fromSide: 'b', toSide: 't', label: 'serves' },
+  { from: 'assist', to: 'sdk', fromSide: 'r', toSide: 'l', label: 'wraps' },
+  { from: 'embedded', to: 'sdk', fromSide: 'r', toSide: 'l', label: 'wraps' },
   { from: 'kit', to: 'services', fromSide: 'r', toSide: 'l', label: 'calls' },
 ];
 
@@ -181,15 +182,13 @@ const ASSIST_NODES: GraphNode[] = [
   ...blocks('shell', [
     ['wrapper', 'React wrapper'],
     ['iframesdk', 'iframe SDK'],
-    ['chat', 'agent chat'],
+    ['chat', 'chat UI library'],
   ]),
-  { id: 'embeddedui', label: 'Embedded UI', kind: 'block', x: 352, y: 140, w: 224 },
 ];
 
 const ASSIST_EDGES: GraphEdge[] = [
   { from: 'wrapper', to: 'iframesdk', fromSide: 'b', toSide: 't', label: 'wraps' },
-  { from: 'iframesdk', to: 'chat', fromSide: 'b', toSide: 't', label: 'integrates' },
-  { from: 'assistapp', to: 'embeddedui', fromSide: 'r', toSide: 'l', label: 'serves' },
+  { from: 'iframesdk', to: 'chat', fromSide: 'b', toSide: 't', label: 'serves' },
 ];
 
 export const GRAPHS: Record<ViewId, Graph> = {
