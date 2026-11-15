@@ -1,10 +1,8 @@
 import type { ReactNode } from 'react';
-import { ARCH_NODES, findArchNode } from '../../data/architecture';
 import { EXPERIENCE } from '../../data/cv';
 import { findCommand, type CommandName } from './catalog';
 import {
   AboutView,
-  ArchitectureNodeView,
   ArchitectureView,
   ContactView,
   EducationView,
@@ -48,26 +46,12 @@ function experience(args: string[]): CommandResult {
   );
 }
 
-function architecture(args: string[]): CommandResult {
-  if (args.length === 0) return show(<ArchitectureView />);
-
-  const node = findArchNode(args.join(' '));
-  if (node) return show(<ArchitectureNodeView node={node} />);
-
-  return show(
-    <>
-      <div>No part matching &quot;{args.join(' ')}&quot;.</div>
-      <div className="out-muted">Try: {ARCH_NODES.map((n) => n.id).join(', ')}</div>
-    </>,
-  );
-}
-
 const handlers: Record<CommandName, (args: string[]) => CommandResult> = {
   about: () => show(<AboutView />),
   experience,
   education: () => show(<EducationView />),
   skills: () => show(<SkillsView />),
-  architecture,
+  architecture: () => show(<ArchitectureView />),
   languages: () => show(<LanguagesView />),
   contact: () => show(<ContactView />),
   help: () => show(<HelpView />),

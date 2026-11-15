@@ -1,7 +1,7 @@
 /**
  * Graphs for the interactive architecture diagram. The overview is the highest layer:
  * experiences, integration kit and services. Agent Studio drills into three sections
- * (build, evaluate, operate) that contain the blocks. Same rule as architecture.ts: generic vocabulary only.
+ * (build, evaluate, operate) that contain the blocks. Generic vocabulary only.
  */
 export type Side = 't' | 'r' | 'b' | 'l';
 

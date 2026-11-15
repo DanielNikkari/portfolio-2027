@@ -10,7 +10,6 @@ import {
   type Role,
   type SkillBar,
 } from '../../data/cv';
-import { ARCH_NODES, type ArchNode } from '../../data/architecture';
 import { COMMAND_CATALOG, type CatalogEntry } from './catalog';
 import { useTerminal } from './TerminalContext';
 
@@ -241,25 +240,13 @@ export function ContactView() {
   );
 }
 
-function Tags({ items }: { items: string[] }) {
-  return (
-    <div className="tags">
-      {items.map((tag) => (
-        <span key={tag} className="tag">
-          {tag}
-        </span>
-      ))}
-    </div>
-  );
-}
-
 export function ArchitectureView() {
-  const { run } = useTerminal();
-  const [canvasOpen, setCanvasOpen] = useState(false);
+  // The diagram opens as soon as the command runs; the button reopens it after closing.
+  const [canvasOpen, setCanvasOpen] = useState(true);
   return (
     <>
-      <Heading>Agent Studio architecture</Heading>
-      <p className="out-muted">Click a box to see what it does.</p>
+      <Heading>Trimble architecture</Heading>
+      <p className="out-muted">Opened the interactive diagram. Press Esc to close it.</p>
       <p>
         <button
           type="button"
@@ -277,42 +264,6 @@ export function ArchitectureView() {
           <ArchitectureCanvas onClose={() => setCanvasOpen(false)} />
         </Suspense>
       )}
-      <div className="arch">
-        {ARCH_NODES.map((node, i) => (
-          <div key={node.id} className="arch-step">
-            {i > 0 && (
-              <div className="arch-arrow" aria-hidden="true">
-                ↓
-              </div>
-            )}
-            <button
-              type="button"
-              className="arch-box"
-              onClick={(e) => {
-                e.stopPropagation(); // don't pop up the on-screen keyboard
-                run(`architecture ${node.id}`);
-              }}
-            >
-              <span className="out-strong">{node.title}</span>
-              <Tags items={node.tags} />
-            </button>
-            {node.note && <div className="arch-note out-muted">{node.note}</div>}
-          </div>
-        ))}
-      </div>
-    </>
-  );
-}
-
-export function ArchitectureNodeView({ node }: { node: ArchNode }) {
-  return (
-    <>
-      <Heading>{node.title}</Heading>
-      <p className="out-paragraph">{node.description}</p>
-      <Tags items={node.tags} />
-      <p className="out-hint out-muted">
-        Type <RunButton command="architecture" /> for the full picture.
-      </p>
     </>
   );
 }

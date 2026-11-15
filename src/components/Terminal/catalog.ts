@@ -13,7 +13,7 @@ export const COMMAND_CATALOG = [
   {
     name: 'architecture',
     aliases: ['arch'],
-    description: 'how Agent Studio fits together',
+    description: 'how the agent platform fits together',
   },
   { name: 'languages', description: 'spoken languages' },
   { name: 'contact', description: 'where to find me' },
