@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
   Background,
@@ -14,15 +14,15 @@ import {
 } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import {
-  GRAPH_EDGES,
-  GRAPH_NODES,
+  GRAPHS,
   type GraphEdge,
   type GraphKind,
   type Side,
+  type ViewId,
 } from '../../data/architectureGraph';
 import './architecture-canvas.css';
 
-type FlowData = { label: string; kind: GraphKind };
+type FlowData = { label: string; kind: GraphKind; opens?: ViewId };
 type FlowNode = Node<FlowData, 'arch'>;
 
 const POSITION: Record<Side, Position> = {
@@ -35,7 +35,7 @@ const POSITION: Record<Side, Position> = {
 /** Every side offers an invisible in and out handle, so any edge can use any side. */
 function ArchNode({ data }: NodeProps<FlowNode>) {
   return (
-    <div className={`arch-node arch-node-${data.kind}`}>
+    <div className={`arch-node arch-node-${data.kind}${data.opens ? ' arch-node-drill' : ''}`}>
       <div className="arch-node-label">{data.label}</div>
       {(Object.keys(POSITION) as Side[]).flatMap((side) => [
         <Handle key={`${side}-in`} id={`${side}-in`} type="target" position={POSITION[side]} />,
@@ -59,21 +59,29 @@ const toEdge = (e: GraphEdge, i: number): Edge => ({
   markerEnd: { type: MarkerType.ArrowClosed, color: '#8b93a7' },
 });
 
-const nodes = GRAPH_NODES.map<FlowNode>((n) => ({
-  id: n.id,
-  type: 'arch',
-  position: { x: n.x, y: n.y },
-  parentId: n.parent,
-  data: { label: n.label, kind: n.kind },
-  ...(n.w && n.h
-    ? { style: { width: n.w, height: n.h }, zIndex: n.kind === 'section' ? 0 : 1 }
-    : {}),
-}));
-const edges = GRAPH_EDGES.map(toEdge);
+const toFlow = (view: ViewId) => ({
+  nodes: GRAPHS[view].nodes.map<FlowNode>((n) => ({
+    id: n.id,
+    type: 'arch',
+    position: { x: n.x, y: n.y },
+    parentId: n.parent,
+    data: { label: n.label, kind: n.kind, opens: n.opens },
+    style: { width: n.w, height: n.h },
+    zIndex: n.kind === 'section' ? 0 : 1,
+  })),
+  edges: GRAPHS[view].edges.map(toEdge),
+});
 
 export default function ArchitectureCanvas({ onClose }: { onClose: () => void }) {
+  const [view, setView] = useState<ViewId>('overview');
+  const { nodes, edges } = useMemo(() => toFlow(view), [view]);
+
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      if (view === 'overview') onClose();
+      else setView('overview');
+    };
     window.addEventListener('keydown', onKey);
     const { overflow } = document.body.style;
     document.body.style.overflow = 'hidden';
@@ -82,7 +90,7 @@ export default function ArchitectureCanvas({ onClose }: { onClose: () => void })
       window.removeEventListener('keydown', onKey);
       document.body.style.overflow = overflow;
     };
-  }, [onClose]);
+  }, [view, onClose]);
 
   return createPortal(
     // React events bubble through portals; keep clicks away from the terminal behind.
@@ -94,13 +102,25 @@ export default function ArchitectureCanvas({ onClose }: { onClose: () => void })
       onClick={(e) => e.stopPropagation()}
     >
       <header className="arch-header">
-        <button type="button" className="cmd" onClick={onClose}>
-          ✕ close
+        <button
+          type="button"
+          className="cmd"
+          onClick={() => (view === 'overview' ? onClose() : setView('overview'))}
+        >
+          {view === 'overview' ? '✕ close' : '← overview'}
         </button>
-        <span className="out-strong">Agent Studio architecture</span>
+        <span className="out-strong">
+          {view === 'overview' ? 'Trimble architecture' : 'Trimble Agent Studio'}
+        </span>
+        {view !== 'overview' && (
+          <button type="button" className="cmd arch-close" onClick={onClose}>
+            ✕
+          </button>
+        )}
       </header>
       <div className="arch-body">
         <ReactFlow
+          key={view}
           nodes={nodes}
           edges={edges}
           nodeTypes={nodeTypes}
@@ -112,6 +132,7 @@ export default function ArchitectureCanvas({ onClose }: { onClose: () => void })
           nodesDraggable={false}
           nodesConnectable={false}
           elementsSelectable={false}
+          onNodeClick={(_, node) => node.data.opens && setView(node.data.opens)}
           proOptions={{ hideAttribution: true }}
         >
           <Background variant={BackgroundVariant.Lines} color="#3a3f4b" gap={32} lineWidth={1} />

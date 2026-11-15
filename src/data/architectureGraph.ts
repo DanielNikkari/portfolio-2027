@@ -1,11 +1,14 @@
 /**
- * Graph for the interactive architecture diagram: three sections (build, evaluate,
- * operate) that contain the blocks. Same rule as architecture.ts: generic vocabulary only.
+ * Graphs for the interactive architecture diagram. The overview is the highest layer:
+ * experiences, integration kit and services. Agent Studio drills into three sections
+ * (build, evaluate, operate) that contain the blocks. Same rule as architecture.ts: generic vocabulary only.
  */
 export type Side = 't' | 'r' | 'b' | 'l';
 
 /** Colour family of a node: sections and groups contain other nodes; the rest are blocks. */
 export type GraphKind = 'section' | 'group' | 'block' | 'service' | 'external';
+
+export type ViewId = 'overview' | 'studio';
 
 export interface GraphNode {
   id: string;
@@ -18,6 +21,8 @@ export interface GraphNode {
   /** Size of section and group nodes. */
   w?: number;
   h?: number;
+  /** Clicking this node opens the named view. */
+  opens?: ViewId;
 }
 
 export interface GraphEdge {
@@ -29,14 +34,23 @@ export interface GraphEdge {
   dashed?: boolean;
 }
 
+export interface Graph {
+  nodes: GraphNode[];
+  edges: GraphEdge[];
+}
+
 const BLOCK = 64;
 const col = (i: number) => 48 + i * BLOCK;
 
-const blocks = (parent: string, labels: [string, string][], kind: GraphKind = 'block') =>
-  labels.map(([id, label], i): GraphNode => ({ id, label, kind, parent, x: 16, y: col(i) }));
+const blocks = (
+  parent: string,
+  labels: [string, string][],
+  kind: GraphKind = 'block',
+  w?: number,
+) => labels.map(([id, label], i): GraphNode => ({ id, label, kind, parent, x: 16, y: col(i), w }));
 
 // Parents come before their children.
-export const GRAPH_NODES: GraphNode[] = [
+const STUDIO_NODES: GraphNode[] = [
   { id: 'build', label: 'Build', kind: 'section', x: 0, y: 0, w: 576, h: 440 },
   {
     id: 'info',
@@ -97,7 +111,7 @@ export const GRAPH_NODES: GraphNode[] = [
   { id: 'agentservice', label: 'agent service', kind: 'external', x: 980, y: 400 },
 ];
 
-export const GRAPH_EDGES: GraphEdge[] = [
+const STUDIO_EDGES: GraphEdge[] = [
   { from: 'build', to: 'evaluate', fromSide: 'r', toSide: 'l' },
   { from: 'evaluate', to: 'operate', fromSide: 'r', toSide: 'l' },
   { from: 'testsets', to: 'evalservice', fromSide: 'b', toSide: 't' },
@@ -111,3 +125,62 @@ export const GRAPH_EDGES: GraphEdge[] = [
     dashed: true,
   },
 ];
+
+const OVERVIEW_NODES: GraphNode[] = [
+  { id: 'experiences', label: 'Experiences', kind: 'section', x: 0, y: 0, w: 256, h: 200 },
+  {
+    id: 'studio',
+    label: 'Trimble Agent Studio',
+    kind: 'block',
+    parent: 'experiences',
+    x: 16,
+    y: 48,
+    opens: 'studio',
+  },
+  { id: 'assist', label: 'Trimble Assist', kind: 'block', parent: 'experiences', x: 16, y: 112 },
+
+  { id: 'kit', label: 'Integration kit', kind: 'section', x: 352, y: 0, w: 256, h: 312 },
+  ...blocks('kit', [
+    ['embedded', 'Embedded UI'],
+    ['iframe', 'iFrame SDK'],
+    ['tssdk', 'TypeScript SDK'],
+    ['chatui', 'chat-ui-lib'],
+  ]),
+
+  { id: 'services', label: 'Services', kind: 'section', x: 704, y: 0, w: 288, h: 504 },
+  ...blocks(
+    'services',
+    [
+      ['agent', 'Agent Service'],
+      ['model', 'Model Service'],
+      ['tools', 'Tools Service'],
+      ['knowledge', 'Knowledge Service'],
+      ['ingestion', 'Knowledge Ingestion Service'],
+      ['skills', 'Skills Service'],
+      ['evals', 'Evaluations Service'],
+    ],
+    'service',
+    256,
+  ),
+
+  { id: 'tid', label: 'TID client-side authentication', kind: 'external', x: 0, y: -120, w: 256 },
+];
+
+const OVERVIEW_EDGES: GraphEdge[] = [
+  { from: 'assist', to: 'embedded', fromSide: 'r', toSide: 'l', label: 'embedded with' },
+  { from: 'kit', to: 'services', fromSide: 'r', toSide: 'l', label: 'calls' },
+  { from: 'ingestion', to: 'knowledge', fromSide: 't', toSide: 'b' },
+  {
+    from: 'tid',
+    to: 'experiences',
+    fromSide: 'b',
+    toSide: 't',
+    label: 'governs authorization',
+    dashed: true,
+  },
+];
+
+export const GRAPHS: Record<ViewId, Graph> = {
+  overview: { nodes: OVERVIEW_NODES, edges: OVERVIEW_EDGES },
+  studio: { nodes: STUDIO_NODES, edges: STUDIO_EDGES },
+};

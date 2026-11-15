@@ -36,7 +36,8 @@
 }
 
 .arch-node {
-  width: 224px;
+  width: 100%;
+  min-width: 224px;
   padding: 0.5rem 0.6rem;
   border: 1px solid #3a3f4b;
   border-radius: 6px;
@@ -99,4 +100,13 @@
   align-items: center;
   height: 44px;
   white-space: nowrap;
+}
+
+/* Nodes that open another view */
+.arch-node-drill {
+  cursor: pointer;
+  border-color: #f7e4b5;
+}
+.arch-node-drill:hover {
+  background: #3a4050;
 }
