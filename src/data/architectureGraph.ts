@@ -51,7 +51,6 @@ const blocks = (
 
 // Parents come before their children.
 const STUDIO_NODES: GraphNode[] = [
-  { id: 'nx', label: 'served with Nx', kind: 'external', x: 0, y: -100, w: 224 },
   { id: 'build', label: 'Build', kind: 'section', x: 0, y: 0, w: 576, h: 440 },
   {
     id: 'info',
@@ -176,15 +175,6 @@ const ASSIST_NODES: GraphNode[] = [
     parent: 'assistapp',
     x: 16,
     y: 120,
-    w: 224,
-  },
-  {
-    id: 'nx',
-    label: 'served with Nx',
-    kind: 'external',
-    parent: 'assistapp',
-    x: 16,
-    y: 200,
     w: 224,
   },
   {
