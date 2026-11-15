@@ -10,6 +10,11 @@ export const COMMAND_CATALOG = [
   { name: 'experience', description: 'work history (try: experience trimble)' },
   { name: 'education', description: 'studies and exchange' },
   { name: 'skills', description: 'languages, tools, cloud and AI' },
+  {
+    name: 'architecture',
+    aliases: ['arch'],
+    description: 'how Agent Studio fits together',
+  },
   { name: 'languages', description: 'spoken languages' },
   { name: 'contact', description: 'where to find me' },
   { name: 'help', description: 'show this list' },

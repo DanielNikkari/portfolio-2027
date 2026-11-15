@@ -279,6 +279,40 @@
   background: #b4bcf5;
 }
 
+/* Architecture diagram */
+.arch {
+  max-width: 60ch;
+  margin-top: 0.5rem;
+}
+
+.arch-box {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #3a3f4b;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.arch-box:hover,
+.arch-box:focus-visible {
+  border-color: #b4bcf5;
+  background: #2f3441;
+}
+
+.arch-arrow,
+.arch-note {
+  padding-left: 0.75rem;
+}
+
+.arch-arrow {
+  color: #8b93a7;
+}
+
 @keyframes blink {
   50% {
     opacity: 0;
