@@ -1,0 +1,111 @@
+.arch-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-mono);
+}
+
+.arch-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: max(10px, env(safe-area-inset-top)) 16px 10px;
+  border-bottom: 1px solid #3a3f4b;
+}
+
+.arch-close {
+  margin-left: auto;
+}
+
+.arch-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.arch-body .react-flow {
+  flex: 1;
+  --xy-background-color: var(--bg);
+  --xy-edge-label-background-color: var(--bg);
+  --xy-edge-label-color: #8b93a7;
+  font-family: var(--font-mono);
+}
+
+.arch-panel {
+  width: 280px;
+  padding: 1rem;
+  overflow-y: auto;
+  border-left: 1px solid #3a3f4b;
+}
+
+.arch-node {
+  width: 160px;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid #3a3f4b;
+  border-radius: 6px;
+  background: #2f3441;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.arch-node:hover {
+  border-color: #b4bcf5;
+}
+
+.arch-node-label {
+  font-weight: 700;
+}
+
+.arch-node-tags {
+  margin-top: 0.25rem;
+  color: #8b93a7;
+  font-size: 0.75rem;
+}
+
+.arch-node-top .arch-node-label {
+  color: #f7e4b5;
+}
+.arch-node-service {
+  border-color: #a8e0a0;
+}
+.arch-node-capability {
+  border-color: #b4bcf5;
+}
+.arch-node-step {
+  border-color: #f4b995;
+}
+.arch-node-part {
+  border-color: #f7e4b5;
+}
+.arch-node-external {
+  border-style: dashed;
+  color: #8b93a7;
+  cursor: default;
+}
+
+.arch-node .react-flow__handle {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.arch-loading {
+  color: #8b93a7;
+}
+
+/* Side panel becomes a bottom sheet on phones */
+@media (max-width: 640px) {
+  .arch-body {
+    flex-direction: column;
+  }
+  .arch-panel {
+    width: auto;
+    max-height: 38%;
+    border-left: 0;
+    border-top: 1px solid #3a3f4b;
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+}

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { lazy, Suspense, useState, type ReactNode } from 'react';
 import {
   ABOUT,
   CONTACT,
@@ -13,6 +13,8 @@ import {
 import { ARCH_NODES, type ArchNode } from '../../data/architecture';
 import { COMMAND_CATALOG, type CatalogEntry } from './catalog';
 import { useTerminal } from './TerminalContext';
+
+const ArchitectureCanvas = lazy(() => import('./ArchitectureCanvas'));
 
 const CATALOG: readonly CatalogEntry[] = COMMAND_CATALOG;
 
@@ -253,10 +255,28 @@ function Tags({ items }: { items: string[] }) {
 
 export function ArchitectureView() {
   const { run } = useTerminal();
+  const [canvasOpen, setCanvasOpen] = useState(false);
   return (
     <>
       <Heading>Agent Studio architecture</Heading>
       <p className="out-muted">Click a box to see what it does.</p>
+      <p>
+        <button
+          type="button"
+          className="cmd"
+          onClick={(e) => {
+            e.stopPropagation(); // don't pop up the on-screen keyboard
+            setCanvasOpen(true);
+          }}
+        >
+          [ open interactive diagram ]
+        </button>
+      </p>
+      {canvasOpen && (
+        <Suspense fallback={<div className="arch-loading">Loading diagram…</div>}>
+          <ArchitectureCanvas onClose={() => setCanvasOpen(false)} />
+        </Suspense>
+      )}
       <div className="arch">
         {ARCH_NODES.map((node, i) => (
           <div key={node.id} className="arch-step">
