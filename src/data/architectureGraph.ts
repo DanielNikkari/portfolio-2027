@@ -126,6 +126,8 @@ const STUDIO_EDGES: GraphEdge[] = [
   },
 ];
 
+// Overview stays generic on purpose: no auth, internal service names or numbers.
+// TODO: confirm with the employer before publishing any more detail.
 const OVERVIEW_NODES: GraphNode[] = [
   { id: 'experiences', label: 'Experiences', kind: 'section', x: 0, y: 0, w: 256, h: 200 },
   {
@@ -139,15 +141,14 @@ const OVERVIEW_NODES: GraphNode[] = [
   },
   { id: 'assist', label: 'Trimble Assist', kind: 'block', parent: 'experiences', x: 16, y: 112 },
 
-  { id: 'kit', label: 'Integration kit', kind: 'section', x: 352, y: 0, w: 256, h: 312 },
+  { id: 'kit', label: 'Integration kit', kind: 'section', x: 352, y: 0, w: 256, h: 248 },
   ...blocks('kit', [
     ['embedded', 'Embedded UI'],
-    ['iframe', 'iFrame SDK'],
-    ['tssdk', 'TypeScript SDK'],
-    ['chatui', 'chat-ui-lib'],
+    ['sdk', 'SDK'],
+    ['chatui', 'UI component library'],
   ]),
 
-  { id: 'services', label: 'Services', kind: 'section', x: 704, y: 0, w: 288, h: 504 },
+  { id: 'services', label: 'Services', kind: 'section', x: 704, y: 0, w: 288, h: 376 },
   ...blocks(
     'services',
     [
@@ -155,29 +156,16 @@ const OVERVIEW_NODES: GraphNode[] = [
       ['model', 'Model Service'],
       ['tools', 'Tools Service'],
       ['knowledge', 'Knowledge Service'],
-      ['ingestion', 'Knowledge Ingestion Service'],
-      ['skills', 'Skills Service'],
-      ['evals', 'Evaluations Service'],
+      ['evals', 'Evaluation Service'],
     ],
     'service',
     256,
   ),
-
-  { id: 'tid', label: 'TID client-side authentication', kind: 'external', x: 0, y: -120, w: 256 },
 ];
 
 const OVERVIEW_EDGES: GraphEdge[] = [
   { from: 'assist', to: 'embedded', fromSide: 'r', toSide: 'l', label: 'embedded with' },
   { from: 'kit', to: 'services', fromSide: 'r', toSide: 'l', label: 'calls' },
-  { from: 'ingestion', to: 'knowledge', fromSide: 't', toSide: 'b' },
-  {
-    from: 'tid',
-    to: 'experiences',
-    fromSide: 'b',
-    toSide: 't',
-    label: 'governs authorization',
-    dashed: true,
-  },
 ];
 
 export const GRAPHS: Record<ViewId, Graph> = {
