@@ -51,6 +51,7 @@ const blocks = (
 
 // Parents come before their children.
 const STUDIO_NODES: GraphNode[] = [
+  { id: 'nx', label: 'served with Nx', kind: 'external', x: 0, y: -100, w: 224 },
   { id: 'build', label: 'Build', kind: 'section', x: 0, y: 0, w: 576, h: 440 },
   {
     id: 'info',
@@ -165,20 +166,38 @@ const ASSIST_NODES: GraphNode[] = [
     kind: 'section',
     x: 0,
     y: 0,
-    w: 288,
+    w: 624,
     h: 320,
   },
   {
     id: 'shell',
     label: 'Shell environment',
-    kind: 'group',
+    kind: 'block',
     parent: 'assistapp',
     x: 16,
+    y: 120,
+    w: 224,
+  },
+  {
+    id: 'nx',
+    label: 'served with Nx',
+    kind: 'external',
+    parent: 'assistapp',
+    x: 16,
+    y: 200,
+    w: 224,
+  },
+  {
+    id: 'chatgroup',
+    label: 'Chat integration',
+    kind: 'group',
+    parent: 'assistapp',
+    x: 352,
     y: 48,
     w: 256,
     h: 256,
   },
-  ...blocks('shell', [
+  ...blocks('chatgroup', [
     ['wrapper', 'React wrapper'],
     ['iframesdk', 'iframe SDK'],
     ['chat', 'chat UI library'],
@@ -186,6 +205,7 @@ const ASSIST_NODES: GraphNode[] = [
 ];
 
 const ASSIST_EDGES: GraphEdge[] = [
+  { from: 'shell', to: 'chatgroup', fromSide: 'r', toSide: 'l', label: 'hosts the chat' },
   { from: 'wrapper', to: 'iframesdk', fromSide: 'b', toSide: 't', label: 'wraps' },
   { from: 'iframesdk', to: 'chat', fromSide: 'b', toSide: 't', label: 'serves' },
 ];
