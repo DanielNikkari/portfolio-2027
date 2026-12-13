@@ -12,6 +12,7 @@ export const COMMAND_CATALOG = [
   { name: 'skills', description: 'languages, tools, cloud and AI' },
   { name: 'languages', description: 'spoken languages' },
   { name: 'contact', description: 'where to find me' },
+  { name: 'ls', description: 'browse everything as a folder tree' },
   { name: 'help', description: 'show this list' },
   { name: 'clear', aliases: ['clr'], description: 'clear the terminal' },
 ] as const satisfies readonly CatalogEntry[];

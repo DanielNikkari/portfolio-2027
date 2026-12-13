@@ -7,6 +7,7 @@ import {
   EducationView,
   ExperienceTimeline,
   HelpView,
+  LsView,
   LanguagesView,
   RoleDetail,
   SkillsView,
@@ -52,6 +53,7 @@ const handlers: Record<CommandName, (args: string[]) => CommandResult> = {
   skills: () => show(<SkillsView />),
   languages: () => show(<LanguagesView />),
   contact: () => show(<ContactView />),
+  ls: () => show(<LsView />),
   help: () => show(<HelpView />),
   clear: () => ({ output: null, clear: true }),
 };

@@ -356,3 +356,20 @@
     margin-bottom: 0.15rem;
   }
 }
+
+.tree-line {
+  white-space: pre;
+}
+
+.tree-note {
+  margin-left: 1.5rem;
+}
+
+@media (max-width: 640px) {
+  .tree-line {
+    white-space: pre-wrap;
+  }
+  .tree-note {
+    display: none;
+  }
+}
