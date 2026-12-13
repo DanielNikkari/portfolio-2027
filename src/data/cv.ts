@@ -221,6 +221,12 @@ export const EXPERIENCE: Role[] = [
     title: 'Teaching Assistant',
     company: 'Aalto University',
     period: '2/2022 - 5/2022',
+    projects: [
+      {
+        name: 'Basics in Programming Y2 (Python)',
+        description: 'Assisted students on Python projects in the course.',
+      },
+    ],
   },
   {
     id: 'schneider',
