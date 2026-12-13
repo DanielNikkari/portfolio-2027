@@ -86,6 +86,19 @@ export const EXPERIENCE: Role[] = [
           'Built integrations on top of the SDK, giving first-hand feedback on its developer experience.',
         ],
       },
+      {
+        name: 'AI-native ways of working',
+        description:
+          'Developing our ways of working to improve efficiency through AI-native development.',
+        points: [
+          'Automating our processes to include AI end to end: from specification and ticket to a ready feature, capability or fix in production.',
+        ],
+      },
+      {
+        name: 'CI/CD pipelines',
+        description:
+          'Developing CI/CD pipelines to improve delivery speed, testing and taking changes to production.',
+      },
     ],
   },
   {
@@ -271,7 +284,7 @@ export const SKILL_GROUPS: { title: string; items: string[] }[] = [
   { title: 'Cloud', items: ['AWS', 'Azure', 'Google Cloud Platform'] },
   { title: 'IaC & containers', items: ['Docker', 'Terraform', 'Helm'] },
   { title: 'Platforms', items: ['Windows', 'MacOS', 'Ubuntu'] },
-  { title: 'Version control', items: ['Git', 'GitHub', 'GitLab', 'Bitbucket'] },
+  { title: 'Version control', items: ['Git', 'GitHub', 'GitHub Workflows', 'GitLab', 'Bitbucket'] },
 ];
 
 export const LANGUAGES: (SkillBar & { label: string })[] = [
