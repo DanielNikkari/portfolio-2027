@@ -244,16 +244,15 @@ export interface SkillBar {
 }
 
 export const SKILL_GROUPS: { title: string; items: string[] }[] = [
+  { title: 'Programming languages', items: ['Python', 'TypeScript', 'JavaScript'] },
   {
     title: 'Frontend',
-    items: ['TypeScript', 'React', 'Vite', 'TanStack', 'shadcn/ui', 'TailwindCSS', 'Figma'],
+    items: ['React', 'Vite', 'TanStack', 'shadcn/ui', 'TailwindCSS', 'Figma'],
   },
   {
     title: 'Backend',
-    items: ['Python', 'Java', 'FastAPI', 'Express', 'PostgreSQL', 'MongoDB'],
+    items: ['FastAPI', 'Fastify', 'Express', 'PostgreSQL', 'MongoDB'],
   },
-  { title: 'Runtime', items: ['Docker', 'Windows', 'MacOS', 'Ubuntu'] },
-  { title: 'Cloud', items: ['AWS', 'Azure', 'Google Cloud Platform', 'Terraform'] },
   {
     title: 'AI',
     items: [
@@ -269,6 +268,9 @@ export const SKILL_GROUPS: { title: string; items: string[] }[] = [
       'Claude Code',
     ],
   },
+  { title: 'Cloud', items: ['AWS', 'Azure', 'Google Cloud Platform'] },
+  { title: 'IaC & containers', items: ['Docker', 'Terraform', 'Helm'] },
+  { title: 'Platforms', items: ['Windows', 'MacOS', 'Ubuntu'] },
   { title: 'Version control', items: ['Git', 'GitHub', 'GitLab', 'Bitbucket'] },
 ];
 
