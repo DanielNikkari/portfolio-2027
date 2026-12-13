@@ -95,6 +95,70 @@ export function HelpView() {
   );
 }
 
+interface TreeNode {
+  label: string;
+  command: string;
+  note?: string;
+  children?: TreeNode[];
+}
+
+function buildTree(): TreeNode[] {
+  const roles = new Map<string, Role>();
+  for (const role of EXPERIENCE) if (!roles.has(role.id)) roles.set(role.id, role);
+
+  return [
+    { label: 'about', command: 'about', note: 'who I am' },
+    {
+      label: 'experience/',
+      command: 'experience',
+      note: 'work history',
+      children: [...roles.values()].map((role) => ({
+        label: role.id,
+        command: `experience ${role.id}`,
+        note: `${role.title}, ${role.company}`,
+      })),
+    },
+    { label: 'education', command: 'education', note: 'studies and exchange' },
+    { label: 'skills', command: 'skills', note: 'languages, tools, cloud and AI' },
+    { label: 'languages', command: 'languages', note: 'spoken languages' },
+    { label: 'contact', command: 'contact', note: 'where to find me' },
+  ];
+}
+
+function TreeLines({ nodes, prefix = '' }: { nodes: TreeNode[]; prefix?: string }) {
+  return (
+    <>
+      {nodes.map((node, i) => {
+        const last = i === nodes.length - 1;
+        return (
+          <div key={node.command}>
+            <div className="tree-line">
+              <span className="out-muted">
+                {prefix}
+                {last ? '└── ' : '├── '}
+              </span>
+              <RunButton command={node.command}>{node.label}</RunButton>
+              {node.note && <span className="out-muted tree-note">{node.note}</span>}
+            </div>
+            {node.children && (
+              <TreeLines nodes={node.children} prefix={prefix + (last ? '    ' : '│   ')} />
+            )}
+          </div>
+        );
+      })}
+    </>
+  );
+}
+
+export function LsView() {
+  return (
+    <div className="tree">
+      <div className="out-strong">~/{NAME.toLowerCase().replace(/\s+/g, '-')}</div>
+      <TreeLines nodes={buildTree()} />
+    </div>
+  );
+}
+
 export function AboutView() {
   return (
     <>
