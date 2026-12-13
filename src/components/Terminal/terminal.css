@@ -20,6 +20,10 @@
   flex: none;
 }
 
+.banner-intro {
+  margin-bottom: 1rem;
+}
+
 .banner-info {
   list-style: none;
   margin: 0;
